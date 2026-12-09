@@ -1,0 +1,21 @@
+# dependencies / build output
+node_modules
+dist
+
+# environment
+.env
+.env.*
+!.env.example
+
+# raw image sources (optimized copies live in public/)
+assets-src
+# private working notes + raw sources (profile, design reference, full-size images)
+docs/
+
+# platform / tooling
+.vercel
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
