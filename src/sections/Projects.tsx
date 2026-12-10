@@ -155,7 +155,7 @@ function FeaturedCard({ project: p, index }: { project: FeaturedProject; index: 
           src={img3.src}
           alt={t(img3.alt)}
           label={slotLabel(p.name, 3, img3.src)}
-            shortLabel={img3.src.split("/").pop()}
+          shortLabel={img3.src.split("/").pop()}
           dims={img3.dims}
           rounded="rounded-[20px] sm:rounded-[32px] md:rounded-[40px]"
           className="h-full min-h-[168px]"
@@ -171,6 +171,18 @@ function CompactCard({ project: p }: { project: Project }) {
   const live = link(p.live);
   return (
     <article className="card group relative flex h-full flex-col rounded-3xl p-6 transition-colors duration-300 hover:border-ink/30">
+      {p.image && (
+        <ImageSlot
+          src={p.image.src}
+          alt={t(p.image.alt)}
+          ratio={p.image.ratio}
+          label={slotLabel(p.name, 1, p.image.src)}
+          shortLabel={p.image.src.split("/").pop()}
+          dims={p.image.dims}
+          rounded="rounded-2xl"
+          className="mb-5 border border-line"
+        />
+      )}
       <div className="flex min-h-[28px] items-center justify-between gap-3">
         <TypeLabel type={p.type} />
         <div className="ml-auto flex gap-2">

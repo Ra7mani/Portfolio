@@ -42,8 +42,8 @@ export interface FeaturedProject {
   context?: L10n;
   description: L10n;
   stack: string[];
-  live: MaybeTodo<string>;
-  github: MaybeTodo<string>;
+  live?: MaybeTodo<string>;
+  github?: MaybeTodo<string>;
   images: [ImageRef, ImageRef, ImageRef];
   asset?: string;
 }
@@ -56,4 +56,6 @@ export interface Project {
   stack: string[];
   github?: MaybeTodo<string>;
   live?: MaybeTodo<string>;
+  /** Optional cover shown at the top of the compact card. */
+  image?: ImageRef;
 }
