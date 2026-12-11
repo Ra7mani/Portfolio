@@ -54,7 +54,10 @@ export function ImageSlot({
           )}
         />
       )}
-      {status !== "ok" && <Placeholder label={label} shortLabel={shortLabel} dims={dims} rounded={rounded} />}
+      {/* While loading: a plain backdrop. The "drop file" hint is only for files that are really missing,
+          so it never reaches visitors or the prerendered HTML. */}
+      {status === "loading" && <div aria-hidden className={cn("absolute inset-0 bg-[#111114]", rounded)} />}
+      {status === "missing" && <Placeholder label={label} shortLabel={shortLabel} dims={dims} rounded={rounded} />}
     </div>
   );
 }

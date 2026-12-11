@@ -5,20 +5,20 @@ import { ContactButton } from "../components/ContactButton";
 import { PortraitSwap } from "../components/PortraitSwap";
 import { assets } from "../content/assets";
 import { hero } from "../content/hero";
+import { person } from "../content/site";
 import { ui } from "../content/ui";
 import { useLang } from "../lib/i18n";
 
 export function Hero() {
   const { t } = useLang();
-  const greeting = t(hero.greeting);
-  // Split before the name: two big lines on phones, one line from `sm` up.
-  const cut = greeting.lastIndexOf(" ");
-  const lineA = greeting.slice(0, cut);
-  const lineB = greeting.slice(cut + 1);
-  const longest = Math.max(lineA.length, lineB.length);
+  // The <h1> carries the full name (main search query). Phones: intro, first name and
+  // last name on three big lines; from `sm` up: one line.
+  const lines = [t(hero.intro), person.firstName, person.fullName.slice(person.firstName.length + 1)];
+  const oneLine = lines.join(" ").length;
+  const longest = Math.max(...lines.map((l) => l.length));
   // Fit the heading to the viewport width, whatever the language (~0.6em per glyph).
   const headingVars = {
-    "--h-one": `min(17.5vw, calc(94vw / (${greeting.length} * 0.6)))`,
+    "--h-one": `min(17.5vw, calc(94vw / (${oneLine} * 0.6)))`,
     "--h-two": `min(24vw, calc(88vw / (${longest} * 0.74)))`,
   } as CSSProperties;
 
@@ -35,9 +35,12 @@ export function Hero() {
             className="hero-heading w-full whitespace-nowrap text-center font-black uppercase leading-[0.9] tracking-tight text-[length:var(--h-two)] sm:leading-none sm:text-[length:var(--h-one)]"
             style={headingVars}
           >
-            <span className="block sm:inline">{lineA}</span>
-            <span className="hidden sm:inline"> </span>
-            <span className="block sm:inline">{lineB}</span>
+            {lines.map((line, i) => (
+              <span key={i}>
+                {i > 0 && <span className="hidden sm:inline"> </span>}
+                <span className="block sm:inline">{line}</span>
+              </span>
+            ))}
           </h1>
         </FadeIn>
 

@@ -16,6 +16,8 @@ export const ui = {
   contactMe: { en: "Contact Me", fr: "Me contacter" },
   liveProject: { en: "Live Project", fr: "Voir le projet" },
   github: { en: "GitHub", fr: "GitHub" },
+  /** Hidden link text that names the repository, for screen readers and search engines. */
+  repoOf: (name: string): L10n => ({ en: `repository of ${name}`, fr: `dépôt de ${name}` }),
   langToggle: { en: "Passer en français", fr: "Switch to English" },
   projectTypes: {
     professional: { en: "Professional", fr: "Professionnel" },

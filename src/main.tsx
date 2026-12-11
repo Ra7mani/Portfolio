@@ -8,6 +8,8 @@ import "./index.css";
 const root = document.getElementById("root");
 if (!root) throw new Error("#root not found");
 
+// In production #root already holds the prerendered HTML (scripts/prerender.mjs). createRoot
+// (not hydrateRoot) replaces it, so a saved French preference never causes a hydration mismatch.
 createRoot(root).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">

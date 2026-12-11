@@ -1,7 +1,8 @@
 import type { L10n } from "./types";
 
 export const hero = {
-  greeting: { en: "Hi, I’m Mohamed", fr: "Moi, c’est Mohamed" } satisfies L10n,
+  /** Words before the full name in the <h1> (the name itself comes from site.ts). */
+  intro: { en: "Hi, I’m", fr: "Moi, c’est" } satisfies L10n,
   tagline: {
     en: "AI & Data Science Engineering student | Software Engineer & Full-Stack Developer",
     fr: "Élève ingénieur en IA & Data Science | Software Engineer & Développeur Full-Stack",

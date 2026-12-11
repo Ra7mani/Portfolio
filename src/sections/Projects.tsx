@@ -116,12 +116,12 @@ function FeaturedCard({ project: p, index }: { project: FeaturedProject; index: 
         {(live || github) && (
           <div className="mt-5 flex flex-wrap gap-3 lg:mt-auto lg:pt-6">
             {live && (
-              <GhostButton href={live} icon={<ArrowUpRight className="h-4 w-4" />}>
+              <GhostButton href={live} icon={<ArrowUpRight className="h-4 w-4" />} srText={`(${p.name})`}>
                 {t(ui.liveProject)}
               </GhostButton>
             )}
             {github && (
-              <GhostButton href={github} icon={<Github className="h-4 w-4" />}>
+              <GhostButton href={github} icon={<Github className="h-4 w-4" />} srText={t(ui.repoOf(p.name))}>
                 {t(ui.github)}
               </GhostButton>
             )}
@@ -191,10 +191,10 @@ function CompactCard({ project: p }: { project: Project }) {
               href={github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${p.name} on GitHub`}
               className="rounded-full border border-line p-2 text-ink transition hover:bg-ink/10"
             >
-              <Github className="h-4 w-4" />
+              <Github aria-hidden className="h-4 w-4" />
+              <span className="sr-only">GitHub {t(ui.repoOf(p.name))}</span>
             </a>
           )}
           {live && (
@@ -202,10 +202,10 @@ function CompactCard({ project: p }: { project: Project }) {
               href={live}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${p.name}: live`}
               className="rounded-full border border-line p-2 text-ink transition hover:bg-ink/10"
             >
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight aria-hidden className="h-4 w-4" />
+              <span className="sr-only">{t(ui.liveProject)} ({p.name})</span>
             </a>
           )}
         </div>

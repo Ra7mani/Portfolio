@@ -7,10 +7,12 @@ interface GhostButtonProps {
   icon?: ReactNode;
   className?: string;
   tone?: "light" | "dark";
+  /** Extra link text for screen readers and search engines, e.g. which project the link is for. */
+  srText?: string;
 }
 
 /** Outline pill link. External links open in a new tab. */
-export function GhostButton({ href, children, icon, className, tone = "light" }: GhostButtonProps) {
+export function GhostButton({ href, children, icon, className, tone = "light", srText }: GhostButtonProps) {
   const external = /^https?:\/\//.test(href);
   return (
     <a
@@ -26,6 +28,7 @@ export function GhostButton({ href, children, icon, className, tone = "light" }:
     >
       {icon}
       {children}
+      {srText && <span className="sr-only"> {srText}</span>}
     </a>
   );
 }

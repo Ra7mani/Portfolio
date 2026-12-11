@@ -59,8 +59,10 @@ placeholder (`npm run meta-images`). Overwrite it with your own design; afterwar
 
 ## Deploy (Vercel)
 
-Framework preset **Vite** (build `npm run build`, output `dist`). Before going live, replace
-`https://YOURDOMAIN` in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+Framework preset **Vite** (build `npm run build`, output `dist`). The domain
+`https://mohamedrahmani.website` is set in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+`npm run build` also prerenders the home page into `dist/index.html` (`scripts/prerender.mjs`), so the
+text is in the HTML for search engines.
 `vercel.json` only sets cache headers (the site has no client-side routing, so no SPA rewrite).
 
 `docs/` (profile notes, design reference, full-size image sources) is git-ignored and stays local.
