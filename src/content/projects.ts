@@ -116,9 +116,22 @@ export const featuredProjects: FeaturedProject[] = [
     images: slots("byd-ev", "BYD EV Charging"),
     asset: assets.serverDocker,
   },
+  {
+    slug: "delivery",
+    name: "Delivery Management System",
+    subtitle: "Food Delivery Web App",
+    type: "academic",
+    description: {
+      en: "Java web app for food delivery: a customer site (menu, shop with categories, product pages, cart, checkout, reviews) and an admin panel (menu, categories, orders, customers, bills).",
+      fr: "Application web Java de livraison de repas : un site client (menu, boutique par catégories, fiches produit, panier, commande, avis) et un espace d’administration (menu, catégories, commandes, clients, factures).",
+    },
+    stack: ["Java", "JSP", "Servlets", "JDBC", "MySQL"],
+    github: "https://github.com/Ra7mani/Delivery-Project",
+    images: slots("delivery", "Delivery Management System"),
+  },
 ];
 
-/** Remaining 11 projects from the profile (15 total). */
+/** Remaining 10 projects from the profile (15 total, 5 featured above). */
 export const moreProjects: Project[] = [
   {
     slug: "hotel-booking",
@@ -236,17 +249,5 @@ export const moreProjects: Project[] = [
     stack: ["Laravel", "PHP", "Livewire", "Fortify"],
     github: "https://github.com/Ra7mani/Designet-LMS",
     image: cover("designet-lms", "Designet LMS: landing page", "Designet LMS : page d’accueil"),
-  },
-  {
-    slug: "delivery",
-    name: "Delivery Management System",
-    type: "academic",
-    description: {
-      en: "Java web app for food delivery: a customer site (menu, cart, checkout, reviews) and an admin panel (menu, categories, orders, customers, bills).",
-      fr: "Application web Java de livraison de repas : un site client (menu, panier, commande, avis) et un espace d’administration (menu, catégories, commandes, clients, factures).",
-    },
-    stack: ["Java", "JSP", "Servlets", "JDBC", "MySQL"],
-    github: "https://github.com/Ra7mani/Delivery-Project",
-    image: cover("delivery", "Delivery Management System: customer home page", "Delivery Management System : page d’accueil client"),
   },
 ];

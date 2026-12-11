@@ -67,8 +67,8 @@ export const aboutCards: AboutCard[] = [
     title: { en: "Mobility", fr: "Mobilité" },
     lines: [
       {
-        en: "Looking for internships and jobs in Germany and France",
-        fr: "À la recherche de stages et d’emplois en Allemagne et en France",
+        en: "Open to internships and jobs, including international opportunities",
+        fr: "Ouvert aux stages et emplois, y compris à l’international",
       },
     ],
   },

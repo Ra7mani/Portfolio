@@ -15,6 +15,6 @@ export const hero = {
     { en: "IEEE Xtreme: Top 40 worldwide", fr: "IEEE Xtreme : Top 40 mondial" },
     // Profile section 4 lists exactly 15 projects.
     { en: "15 projects", fr: "15 projets" },
-    { en: "Open to Germany / France", fr: "Ouvert : Allemagne / France" },
+    { en: "Open to internships & jobs", fr: "Ouvert aux stages & emplois" },
   ] satisfies L10n[],
 };

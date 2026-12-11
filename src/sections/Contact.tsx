@@ -69,7 +69,7 @@ export function Contact() {
 
       <footer className="relative mx-auto mt-28 flex max-w-[1920px] flex-col items-center justify-between gap-4 border-t border-line py-8 text-center text-xs text-ink/50 sm:flex-row sm:text-left md:mt-36">
         <p>
-          © {new Date().getFullYear()} {person.fullName}. {t(contact.footer)}
+          © {new Date().getFullYear()} {person.fullName}.
         </p>
         <a href="#top" className="inline-flex items-center gap-2 uppercase tracking-widest text-ink/70 hover:text-ink">
           {t(ui.backToTop)} <ArrowUp className="h-3.5 w-3.5" />
