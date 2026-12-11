@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
 import { GhostButton } from "../components/GhostButton";
@@ -8,10 +9,50 @@ import { isTodo } from "../content/types";
 import { ui } from "../content/ui";
 import { useLang } from "../lib/i18n";
 
+/** Copies text to the clipboard, with a fallback for browsers without the async Clipboard API. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* fall through to the legacy path */
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export function Contact() {
   const { t } = useLang();
   const email = isTodo(links.email) ? null : links.email;
   const linkedin = isTodo(links.linkedin) ? null : links.linkedin;
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number>();
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const onEmailClick = async () => {
+    if (!email) return;
+    // The mailto: link still opens normally; copying happens alongside it.
+    if (await copyText(email)) {
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2500);
+    }
+  };
 
   return (
     <section
@@ -45,15 +86,32 @@ export function Contact() {
             <Magnet padding={60} strength={4}>
               <a
                 href={`mailto:${email}`}
-                className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-medium uppercase tracking-widest text-white sm:text-base"
+                onClick={onEmailClick}
+                title={email}
+                className="inline-grid rounded-full px-8 py-3.5 text-sm font-medium uppercase tracking-widest text-white sm:text-base"
                 style={{
                   background: "linear-gradient(123deg, #18011F 7%, #7621B0 40%, #2F4FD9 72%, #0E7490 92%, #E58A3C 112%)",
                   outline: "2px solid rgba(255,255,255,0.9)",
                   outlineOffset: "-3px",
                 }}
               >
-                <Mail className="h-4 w-4" /> {t(contact.emailLabel)}
+                {/* Both labels share one grid cell so the button keeps its width when the label swaps. */}
+                <span
+                  aria-hidden={copied}
+                  className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-2 transition-opacity duration-200 ${copied ? "opacity-0" : "opacity-100"}`}
+                >
+                  <Mail className="h-4 w-4" /> {t(contact.emailLabel)}
+                </span>
+                <span
+                  aria-hidden={!copied}
+                  className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-2 transition-opacity duration-200 ${copied ? "opacity-100" : "opacity-0"}`}
+                >
+                  ✓ {t(contact.emailCopied)}
+                </span>
               </a>
+              <span role="status" aria-live="polite" className="sr-only">
+                {copied ? `${t(contact.emailCopied)}: ${email}` : ""}
+              </span>
             </Magnet>
           )}
           {linkedin && (
