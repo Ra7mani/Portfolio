@@ -8,8 +8,8 @@ export const links: {
   linkedin: MaybeTodo<string>;
   github: string;
 } = {
-  email: { todo: "Add your professional email address, e.g. \"name@example.com\"" },
-  linkedin: { todo: "Add your LinkedIn profile URL" },
+  email: "medrahmeni1@gmail.com",
+  linkedin: "https://www.linkedin.com/in/mohamed-rahmani-4947b3258/",
   github: "https://github.com/Ra7mani",
 };
 

@@ -86,9 +86,4 @@ export const community: CommunityItem[] = [
       fr: "Plantation d’arbres et sensibilisation à l’environnement",
     },
   },
-  {
-    id: "kodekloud-vol",
-    name: "KodeKloud",
-    role: { en: "Volunteering", fr: "Bénévolat" },
-  },
 ];
